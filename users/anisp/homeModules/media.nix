@@ -15,9 +15,7 @@
     };
     sonora = {
       enable = true;
-      package = inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.sonora-src.overrideAttrs (oldAttrs: {
-        buildInputs = oldAttrs.buildInputs ++ [pkgs.aws-lc];
-      });
+      package = inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.sonora;
       settings.provider = "youtube";
     };
     spicetify = let

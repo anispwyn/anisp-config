@@ -16,7 +16,6 @@
       wifi_ssid_name = {};
       wifi_username = {};
       wifi_password = {};
-      hermes-secret = {format = "yaml";};
     };
 
     templates = {

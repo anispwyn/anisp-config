@@ -38,11 +38,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sonora = {
-      url = "github:sonorahq/sonora";
+      url = "github:sonorahq/sonora/stable";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {
-      url = "github:mic92/sops-nix/pull/984/head";
+      url = "github:mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zen-browser = {

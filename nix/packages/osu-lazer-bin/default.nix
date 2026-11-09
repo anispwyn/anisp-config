@@ -20,17 +20,17 @@
   pname = "osu-lazer-bin";
 
   lazer = {
-    version = "2026.1005.0";
-    aarch64-darwin = "sha256-ZxiW0ghB1ayNjRo9FqAfeBjT5dMM+j74TGDkWHCcdk8=";
-    x86_64-darwin = "sha256-ikpeZbJRRqNkDHsL9rD+supLgc8shZe6pWl6/3p8wbM=";
-    x86_64-linux = "sha256-KEEI5lNzqDOb7spA4sFLFSjBd71s4eshQHY5+OUI2i4=";
+    version = "2026.1117.0";
+    aarch64-darwin = "sha256-2IuCqUHFmmrr0zlIOwzbkPZZNwd82avK55Bc5juPFO8=";
+    x86_64-darwin = "sha256-exG9whIle2XvroW3B8UzVF7FBpRnHog9taM3eXL1uXQ=";
+    x86_64-linux = "sha256-TrvLW1gcA28WeFUAr1yNE60ebZMZb9Nr6PJFwqDqHS0=";
   };
 
   tachyon = {
-    version = "2026.1026.0";
-    aarch64-darwin = "sha256-ikV2nQFtvq3Q4FOYrNSK/CObkPBR6mYmfhzfxfe7iAM=";
-    x86_64-darwin = "sha256-69dBiwj5+j6qTEHMw/xW5xbvyYLsXkPLBnr1jU8fXq4=";
-    x86_64-linux = "sha256-gF6wrkVfdSolzYXX/Y9ZHqjlKD7fwbm7eJ1NrdQuiwA=";
+    version = "2026.1114.0";
+    aarch64-darwin = "sha256-WGsdPP6POvELlQCDlAV8+HtjULg0nQs4L4S+MyZOCok=";
+    x86_64-darwin = "sha256-8+ZPnHXdF7Gp7hHBKPTaxJbDF8aJIMOhj2nUw7/+ipA=";
+    x86_64-linux = "sha256-3HtE1ZkXhg2xmObsm4lDGjkajVn5UMEsJYc/uq3mXt8=";
   };
 
   useTachyon = releaseStream == "tachyon" && (lib.versionOlder lazer.version tachyon.version);

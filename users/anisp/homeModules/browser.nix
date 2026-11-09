@@ -8,12 +8,16 @@
   imports = [inputs.zen-browser.homeModules.twilight];
   programs.vivaldi = {
     package = pkgs.vivaldi.override {
+      proprietaryCodecs = true;
       enableWidevine = true;
-      commandLineArgs = "--password-store=gnome-libsecret";
     };
-    commandLineArgs = [
-      "--password-store=gnome-libsecret"
-    ];
+    commandLineArgs =
+      [
+        "--password-store=gnome-libsecret"
+      ]
+      ++ (lib.optional
+        (config.stylix.polarity == "dark")
+        "--force-dark-mode");
     enable = true;
     extensions = [
       {id = "lppmekppnliemjclknbagdhoocikieoi";} # 7tv
