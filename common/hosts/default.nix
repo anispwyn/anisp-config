@@ -36,8 +36,8 @@
       auto-optimise-store = true;
       experimental-features = ["nix-command" "flakes" "cgroups"];
       trusted-users = ["anisp"];
-      substituters = ["https://niri-epireyn.cachix.org" "https://ezkea.cachix.org" "https://nix-community.cachix.org" "https://cache.nixos-cuda.org" "https://cache.numtide.com" "https://sonora.cachix.org"];
-      trusted-public-keys = ["niri-epireyn.cachix.org-1:tlVyFN7CtsDT+ZcLPS+ekFWeT1X6X4OqvWqbBMyIzFA=" "ezkea.cachix.org-1:ioBmUbJTZIKsHmWWXPe1FSFbeVe+afhfgqgTSNd34eI=" "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=" "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=" "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q="];
+      substituters = ["https://niri-epireyn.cachix.org" "https://ezkea.cachix.org" "https://nix-community.cachix.org" "https://cache.nixos-cuda.org" "https://cache.numtide.com"];
+      trusted-public-keys = ["niri-epireyn.cachix.org-1:tlVyFN7CtsDT+ZcLPS+ekFWeT1X6X4OqvWqbBMyIzFA=" "ezkea.cachix.org-1:ioBmUbJTZIKsHmWWXPe1FSFbeVe+afhfgqgTSNd34eI=" "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=" "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=" "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="];
     };
   };
 
@@ -46,9 +46,7 @@
       qmk.enable = true;
     };
   };
-  security = {
-    rtkit.enable = true;
-  };
+
   services = {
     nohang = {
       enable = true;
@@ -58,7 +56,7 @@
       enable = true;
     };
     accounts-daemon.enable = true;
-    power-profiles-daemon.enable = true;
+    power-profiles-daemon.enable = lib.mkDefault true;
     fwupd.enable = true;
     pipewire = {
       enable = true;

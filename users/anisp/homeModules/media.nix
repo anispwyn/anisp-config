@@ -6,17 +6,11 @@
 }: {
   imports = [
     inputs.spicetify-nix.homeManagerModules.spicetify
-    inputs.sonora.homeManagerModules.default
   ];
 
   programs = {
     mpv = {
       enable = true;
-    };
-    sonora = {
-      enable = true;
-      package = inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.sonora;
-      settings.provider = "youtube";
     };
     spicetify = let
       spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.system};

@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  lib,
+  ...
+}: {
   imports = [
     ./nixosModules
   ];
@@ -14,7 +18,7 @@
       #   "vm.max_map_count" = 2147483642;
       # };
     };
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
   };
 
   networking.hostName = "cutie";

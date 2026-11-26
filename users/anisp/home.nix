@@ -56,8 +56,6 @@
         element-desktop
         feishin
 
-        jetbrains.datagrip
-
         # keyring bs
         proton-authenticator
         seahorse

@@ -22,6 +22,10 @@
       url = "github:musnix/musnix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    reaper-flake = {
+      url = "github:9Prestidigitator/reaper-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixcord = {
       url = "github:4evy/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -35,10 +39,6 @@
     };
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    sonora = {
-      url = "github:sonorahq/sonora/stable";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {
@@ -74,6 +74,10 @@
     };
     nixvim = {
       url = "github:nix-community/nixvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-jetbrains-plugins = {
+      url = "github:nix-community/nix-jetbrains-plugins";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dux = {
@@ -113,6 +117,10 @@
         config = {
           cudaSupport = true;
           allowUnfree = true;
+          permittedInsecurePackages = [
+            "rider-2026.2.4"
+            "rider-with-plugins-2026.2.4"
+          ];
         };
       };
       withOverlays = with inputs; [

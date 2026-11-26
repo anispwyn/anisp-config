@@ -2,13 +2,15 @@
   imports = [
     ./browser.nix
     ./desktop.nix
-    ./git.nix
+    ./svc.nix
     ./discord.nix
+    ./jetbrains.nix
     ./nixvim.nix
     ./terminal.nix
     ./services.nix
     ./programs.nix
     ./media.nix
+    ./reaper.nix
     ./xresources.nix
     ./sops.nix
     ./flatpak.nix

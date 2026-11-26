@@ -9,7 +9,7 @@
     defaultSopsFile = ../../secrets/anisp.yaml;
 
     age.keyFile = "/var/lib/sops/keys.txt";
-    age.generateKey = true;
+    age.generateKey = false;
 
     secrets = {
       nextdns_profile = {};

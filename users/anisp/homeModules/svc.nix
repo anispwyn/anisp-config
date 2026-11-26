@@ -25,6 +25,10 @@
         name = "anispwyn";
         email = "anisphia_wynn_palettia@proton.me";
       };
+      signing = {
+        behavior = "keep";
+        backend = "gpg";
+      };
     };
   };
 }

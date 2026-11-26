@@ -1,7 +1,7 @@
-{
+{config, ...}: {
   programs.nh = {
     enable = true;
     clean.enable = true;
-    flake = "/home/anisp/nixos";
+    flake = "${config.users.users.anisp.home}/nixos";
   };
 }

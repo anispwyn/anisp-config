@@ -1,0 +1,296 @@
+let mapleader = " "
+let maplocalleader = ","
+
+set scrolloff=10
+set clipboard=unnamedplus,ideaput
+set ideawrite=file
+set ignorecase
+set smartcase
+set number
+set relativenumber
+set nowrap
+set breakindent
+set cursorline
+set noshowmode
+set mouse=a
+set timeoutlen=500
+
+set surround
+set commentary
+set multiple-cursors
+
+let g:WhichKey_ShowVimActions = "true"
+let g:WhichKey_DefaultDelay = 0
+let g:WhichKey_SortOrder = "by_key_prefix_first"
+set which-key
+
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+nnoremap <C-s> :w<CR>
+inoremap <C-s> <C-o>:w<CR>
+vnoremap <C-s> <Esc>:w<CR>
+
+nmap <C-q> <Action>(CloseContent)
+nmap <leader>n <Action>(NewFile)
+nmap <leader>R <Action>(RenameFile)
+nmap <leader>c <Action>(CloseContent)
+
+nnoremap \ <C-w>s
+nnoremap <bar> <C-w>v
+
+nmap ]b <Action>(NextTab)
+nmap [b <Action>(PreviousTab)
+nmap >b <Action>(MoveTabRight)
+nmap <lt>b <Action>(MoveTabLeft)
+nmap ]t <Action>(NextTab)
+nmap [t <Action>(PreviousTab)
+
+nmap <leader>bb <Action>(RecentFiles)
+nmap <leader>bc <Action>(CloseAllEditorsButActive)
+nmap <leader>bC <Action>(CloseAllEditors)
+nmap <leader>bd <Action>(CloseContent)
+nmap <leader>bl <Action>(CloseAllToTheLeft)
+nmap <leader>bp <Action>(PreviousTab)
+nmap <leader>br <Action>(CloseAllToTheRight)
+
+nmap <leader>e <Action>(ActivateProjectToolWindow)
+nmap <leader>o <Action>(ActivateProjectToolWindow)
+
+nmap <leader>/ <Action>(CommentByLineComment)
+xmap <leader>/ <Action>(CommentByLineComment)
+
+nmap <leader>xx <Action>(ActivateProblemsViewToolWindow)
+nmap <leader>xX <Action>(CodeInspection.OnEditor)
+nmap <leader>xq <Action>(ActivateProblemsViewToolWindow)
+nmap <leader>xl <Action>(ActivateProblemsViewToolWindow)
+
+nmap ]q <Action>(GotoNextError)
+nmap [q <Action>(GotoPreviousError)
+nmap ]l <Action>(GotoNextError)
+nmap [l <Action>(GotoPreviousError)
+
+inoremap jj <Esc>
+inoremap jk <Esc>
+
+nmap K <Action>(QuickJavaDoc)
+nmap <leader>lf <Action>(ReformatCode)
+nmap <leader>ld <Action>(ShowErrorDescription)
+nmap <leader>lD <Action>(ActivateProblemsViewToolWindow)
+nmap <leader>la <Action>(ShowIntentionActions)
+nmap <leader>lA <Action>(ShowIntentionActions)
+nmap <leader>lh <Action>(ParameterInfo)
+nmap <leader>lr <Action>(RenameElement)
+nmap <leader>ls <Action>(FileStructurePopup)
+nmap <leader>lG <Action>(GotoSymbol)
+nmap <leader>lR <Action>(FindUsages)
+
+nmap ]d <Action>(GotoNextError)
+nmap [d <Action>(GotoPreviousError)
+nmap ]e <Action>(GotoNextError)
+nmap [e <Action>(GotoPreviousError)
+nmap ]w <Action>(GotoNextError)
+nmap [w <Action>(GotoPreviousError)
+nmap ]y <Action>(MethodDown)
+nmap [y <Action>(MethodUp)
+
+nmap gD <Action>(GotoDeclaration)
+nmap gd <Action>(GotoDeclaration)
+nmap gy <Action>(GotoTypeDeclaration)
+nmap gri <Action>(GotoImplementation)
+
+nmap <leader>dc <Action>(Debug)
+nmap <F5> <Action>(Resume)
+nmap <leader>dp <Action>(Pause)
+nmap <F6> <Action>(Pause)
+nmap <leader>dr <Action>(Rerun)
+nmap <C-F5> <Action>(Rerun)
+nmap <leader>ds <Action>(RunToCursor)
+nmap <leader>dq <Action>(Stop)
+nmap <leader>dQ <Action>(Stop)
+nmap <S-F5> <Action>(Stop)
+nmap <leader>db <Action>(ToggleLineBreakpoint)
+nmap <F9> <Action>(ToggleLineBreakpoint)
+nmap <leader>dC <Action>(EditBreakpoint)
+nmap <S-F9> <Action>(EditBreakpoint)
+nmap <leader>dB <Action>(Debugger.RemoveAllBreakpoints)
+nmap <leader>do <Action>(StepOver)
+nmap <F10> <Action>(StepOver)
+nmap <leader>di <Action>(StepInto)
+nmap <F11> <Action>(StepInto)
+nmap <leader>dO <Action>(StepOut)
+nmap <S-F11> <Action>(StepOut)
+nmap <leader>dE <Action>(EvaluateExpression)
+nmap <leader>dR <Action>(ActivateDebugToolWindow)
+nmap <leader>du <Action>(ActivateDebugToolWindow)
+
+nmap <leader>f<CR> <Action>(FindInPath)
+nmap <leader>f' <Action>(ShowBookmarks)
+nmap <leader>fb <Action>(RecentFiles)
+nmap <leader>fc <Action>(FindWordAtCaret)
+nmap <leader>fC <Action>(GotoAction)
+nmap <leader>ff <Action>(GotoFile)
+nmap <leader>fF <Action>(GotoFile)
+nmap <leader>fg <Action>(GotoFile)
+nmap <leader>fh <Action>(HelpTopics)
+nmap <leader>fk :map<CR>
+nmap <leader>fl <Action>(GotoLine)
+nmap <leader>fn <Action>(ActivateNotificationsToolWindow)
+nmap <leader>fo <Action>(RecentFiles)
+nmap <leader>fO <Action>(RecentFiles)
+nmap <leader>fm <Action>(HelpTopics)
+nnoremap <leader>fr :registers<CR>
+nmap <leader>ft <Action>(ChangeColorScheme)
+nmap <leader>fu <Action>(LocalHistory.ShowHistory)
+nmap <leader>fw <Action>(FindInPath)
+nmap <leader>fW <Action>(FindInPath)
+
+nmap <leader>jj <Action>(Vcs.Show.Log)
+nmap <leader>gg <Action>(Vcs.Show.Local.Changes)
+nmap <leader>gs <Action>(Vcs.Show.Local.Changes)
+nmap <leader>gb <Action>(Git.Branches)
+nmap <leader>gc <Action>(Vcs.Show.Log)
+nmap <leader>gC <Action>(Vcs.ShowTabbedFileHistory)
+nmap <leader>gt <Action>(Vcs.Show.Local.Changes)
+nmap <leader>gd <Action>(Compare.LastVersion)
+nmap <leader>gD <Action>(Vcs.Show.Local.Changes)
+nmap <leader>gq <Action>(CloseContent)
+
+nmap <leader>tf <Action>(ActivateTerminalToolWindow)
+nmap <leader>th <Action>(ActivateTerminalToolWindow)
+nmap <leader>tv <Action>(ActivateTerminalToolWindow)
+nmap <F7> <Action>(ActivateTerminalToolWindow)
+
+nmap <leader>ub <Action>(Annotate)
+nmap <leader>uH <Action>(ToggleInlayHintsGloballyAction)
+nmap <leader>u<bar> <Action>(EditorToggleShowIndentLines)
+nnoremap <leader>un :set number! relativenumber!<CR>
+nnoremap <leader>uw :set wrap!<CR>
+
+nmap s <Action>(flash.search)
+xmap s <Action>(flash.search)
+omap s <Action>(flash.search)
+nmap S <Action>(flash.treesitter)
+xmap S <Action>(flash.treesitter)
+omap S <Action>(flash.treesitter)
+omap r <Action>(flash.remote)
+xmap R <Action>(flash.treesitter)
+omap R <Action>(flash.treesitter)
+
+let g:WhichKeyDesc_buffers = "<leader>b Buffers"
+let g:WhichKeyDesc_buffers_pick = "<leader>bb Buffers"
+let g:WhichKeyDesc_buffers_close_others = "<leader>bc Close other buffers"
+let g:WhichKeyDesc_buffers_close_all = "<leader>bC Close all buffers"
+let g:WhichKeyDesc_buffers_close = "<leader>bd Close buffer"
+let g:WhichKeyDesc_buffers_close_left = "<leader>bl Close buffers to the left"
+let g:WhichKeyDesc_buffers_prev = "<leader>bp Previous buffer"
+let g:WhichKeyDesc_buffers_close_right = "<leader>br Close buffers to the right"
+
+let g:WhichKeyDesc_debug = "<leader>d Debugger"
+let g:WhichKeyDesc_debug_start = "<leader>dc Start debugger"
+let g:WhichKeyDesc_debug_pause = "<leader>dp Pause"
+let g:WhichKeyDesc_debug_restart = "<leader>dr Restart"
+let g:WhichKeyDesc_debug_run_to_cursor = "<leader>ds Run to cursor"
+let g:WhichKeyDesc_debug_stop = "<leader>dq Stop"
+let g:WhichKeyDesc_debug_terminate = "<leader>dQ Terminate"
+let g:WhichKeyDesc_debug_toggle_breakpoint = "<leader>db Toggle breakpoint"
+let g:WhichKeyDesc_debug_edit_breakpoint = "<leader>dC Edit breakpoint"
+let g:WhichKeyDesc_debug_clear_breakpoints = "<leader>dB Remove all breakpoints"
+let g:WhichKeyDesc_debug_step_over = "<leader>do Step over"
+let g:WhichKeyDesc_debug_step_into = "<leader>di Step into"
+let g:WhichKeyDesc_debug_step_out = "<leader>dO Step out"
+let g:WhichKeyDesc_debug_eval = "<leader>dE Evaluate expression"
+let g:WhichKeyDesc_debug_repl = "<leader>dR Debug tool window"
+let g:WhichKeyDesc_debug_ui = "<leader>du Debug tool window"
+
+let g:WhichKeyDesc_find = "<leader>f Find"
+let g:WhichKeyDesc_find_resume = "<leader>f<CR> Resume search"
+let g:WhichKeyDesc_find_marks = "<leader>f' Marks"
+let g:WhichKeyDesc_find_buffers = "<leader>fb Buffers"
+let g:WhichKeyDesc_find_word = "<leader>fc Word at cursor"
+let g:WhichKeyDesc_find_commands = "<leader>fC Commands"
+let g:WhichKeyDesc_find_files = "<leader>ff Find files"
+let g:WhichKeyDesc_find_files_hidden = "<leader>fF Find files (hidden)"
+let g:WhichKeyDesc_find_git_files = "<leader>fg Git files"
+let g:WhichKeyDesc_find_help = "<leader>fh Help"
+let g:WhichKeyDesc_find_keymaps = "<leader>fk Keymaps"
+let g:WhichKeyDesc_find_lines = "<leader>fl Go to line"
+let g:WhichKeyDesc_find_notifications = "<leader>fn Notifications"
+let g:WhichKeyDesc_find_recent = "<leader>fo Recent files"
+let g:WhichKeyDesc_find_recent_cwd = "<leader>fO Recent files (cwd)"
+let g:WhichKeyDesc_find_man = "<leader>fm Man pages / help"
+let g:WhichKeyDesc_find_registers = "<leader>fr Registers"
+let g:WhichKeyDesc_find_colorscheme = "<leader>ft Color scheme"
+let g:WhichKeyDesc_find_local_history = "<leader>fu Local history"
+let g:WhichKeyDesc_find_grep = "<leader>fw Find in path"
+let g:WhichKeyDesc_find_grep_hidden = "<leader>fW Find in path (hidden)"
+
+let g:WhichKeyDesc_git = "<leader>g Git / Jujutsu"
+let g:WhichKeyDesc_git_status = "<leader>gg Status"
+let g:WhichKeyDesc_git_st = "<leader>gs Status"
+let g:WhichKeyDesc_git_refs = "<leader>gb Branches / bookmarks"
+let g:WhichKeyDesc_git_log = "<leader>gc Log"
+let g:WhichKeyDesc_git_file_log = "<leader>gC File history"
+let g:WhichKeyDesc_git_changes = "<leader>gt Changes"
+let g:WhichKeyDesc_git_diff_file = "<leader>gd Diff file"
+let g:WhichKeyDesc_git_diff_project = "<leader>gD Diff project"
+let g:WhichKeyDesc_git_close_diff = "<leader>gq Close diff"
+
+let g:WhichKeyDesc_jujutsu = "<leader>j Jujutsu"
+let g:WhichKeyDesc_jujutsu_log = "<leader>jj Jujutsu log"
+
+let g:WhichKeyDesc_lsp = "<leader>l LSP"
+let g:WhichKeyDesc_lsp_format = "<leader>lf Format"
+let g:WhichKeyDesc_lsp_line_diag = "<leader>ld Line diagnostics"
+let g:WhichKeyDesc_lsp_all_diag = "<leader>lD All diagnostics"
+let g:WhichKeyDesc_lsp_actions = "<leader>la Code actions"
+let g:WhichKeyDesc_lsp_source_actions = "<leader>lA Source actions"
+let g:WhichKeyDesc_lsp_signature = "<leader>lh Signature help"
+let g:WhichKeyDesc_lsp_rename = "<leader>lr Rename"
+let g:WhichKeyDesc_lsp_symbols = "<leader>ls Document symbols"
+let g:WhichKeyDesc_lsp_workspace_symbols = "<leader>lG Workspace symbols"
+let g:WhichKeyDesc_lsp_references = "<leader>lR References"
+
+let g:WhichKeyDesc_terminal = "<leader>t Terminal"
+let g:WhichKeyDesc_terminal_float = "<leader>tf Terminal"
+let g:WhichKeyDesc_terminal_horizontal = "<leader>th Terminal"
+let g:WhichKeyDesc_terminal_vertical = "<leader>tv Terminal"
+
+let g:WhichKeyDesc_ui = "<leader>u UI/UX"
+let g:WhichKeyDesc_ui_blame = "<leader>ub Annotate (blame)"
+let g:WhichKeyDesc_ui_inlay_hints = "<leader>uH Inlay hints"
+let g:WhichKeyDesc_ui_indent_guides = "<leader>u| Indent guides"
+let g:WhichKeyDesc_ui_line_numbers = "<leader>un Line numbers"
+let g:WhichKeyDesc_ui_wrap = "<leader>uw Wrap"
+
+let g:WhichKeyDesc_lists = "<leader>x Lists"
+let g:WhichKeyDesc_lists_workspace_diag = "<leader>xx Workspace diagnostics"
+let g:WhichKeyDesc_lists_buffer_diag = "<leader>xX Buffer diagnostics"
+let g:WhichKeyDesc_lists_problems = "<leader>xq Problems"
+let g:WhichKeyDesc_lists_loclist = "<leader>xl Problems (loclist)"
+
+let g:WhichKeyDesc_project = "<leader>e Project"
+let g:WhichKeyDesc_project_focus = "<leader>o Project"
+let g:WhichKeyDesc_comment = "<leader>/ Comment"
+let g:WhichKeyDesc_new_file = "<leader>n New file"
+let g:WhichKeyDesc_rename_file = "<leader>R Rename file"
+let g:WhichKeyDesc_close_buffer = "<leader>c Close buffer"
+
+let g:WhichKeyDesc_goto_definition = "gd Go to definition"
+let g:WhichKeyDesc_goto_declaration = "gD Go to declaration"
+let g:WhichKeyDesc_goto_type = "gy Go to type definition"
+let g:WhichKeyDesc_goto_implementation = "gri Go to implementation"
+let g:WhichKeyDesc_next_diag = "]d Next diagnostic"
+let g:WhichKeyDesc_prev_diag = "[d Previous diagnostic"
+let g:WhichKeyDesc_next_error = "]e Next error"
+let g:WhichKeyDesc_prev_error = "[e Previous error"
+let g:WhichKeyDesc_next_warning = "]w Next warning"
+let g:WhichKeyDesc_prev_warning = "[w Previous warning"
+let g:WhichKeyDesc_next_method = "]y Next method"
+let g:WhichKeyDesc_prev_method = "[y Previous method"
+let g:WhichKeyDesc_next_buffer = "]b Next buffer"
+let g:WhichKeyDesc_prev_buffer = "[b Previous buffer"
+let g:WhichKeyDesc_next_tab = "]t Next tab"
+let g:WhichKeyDesc_prev_tab = "[t Previous tab"

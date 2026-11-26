@@ -7,8 +7,8 @@
 
   sops = {
     defaultSopsFile = ../../../secrets/anisp.yaml;
-    age.keyFile = "${config.home.homeDirectory}/.config/sops/keys.txt";
-    age.generateKey = true;
+    age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
+    age.generateKey = false;
 
     secrets = {
       lastfm_api_key = {};

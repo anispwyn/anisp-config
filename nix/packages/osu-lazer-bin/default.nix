@@ -27,10 +27,10 @@
   };
 
   tachyon = {
-    version = "2026.1114.0";
-    aarch64-darwin = "sha256-WGsdPP6POvELlQCDlAV8+HtjULg0nQs4L4S+MyZOCok=";
-    x86_64-darwin = "sha256-8+ZPnHXdF7Gp7hHBKPTaxJbDF8aJIMOhj2nUw7/+ipA=";
-    x86_64-linux = "sha256-3HtE1ZkXhg2xmObsm4lDGjkajVn5UMEsJYc/uq3mXt8=";
+    version = "2026.1201.0";
+    aarch64-darwin = "sha256-wJ7IFa38gZSyPtnmvXXbNBpD5oCmrTeTGWQAjJT+4Sw=";
+    x86_64-darwin = "sha256-A/Ao7wzTAG4kLVXjSKakB9DDuJaQKKP6Y96FYxk+GnQ=";
+    x86_64-linux = "sha256-lGUuP10hWWrq6X5VC22uA+io5eFq3EqqaU/NndJBu50=";
   };
 
   useTachyon = releaseStream == "tachyon" && (lib.versionOlder lazer.version tachyon.version);
