@@ -1,7 +1,4 @@
 {pkgs, ...}: {
-  imports = [
-    ./nixosModules
-  ];
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
   };

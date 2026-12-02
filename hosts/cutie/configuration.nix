@@ -3,9 +3,6 @@
   lib,
   ...
 }: {
-  imports = [
-    ./nixosModules
-  ];
   boot = {
     kernelParams = [
       "idle=poll"
