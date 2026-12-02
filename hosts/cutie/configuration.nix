@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   ...
@@ -81,6 +82,8 @@
       authorizedKeys.keys = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOHDiVWG/LvNyd46LYg3aqCEqXOdMVxGAO+lMY5Je65m"];
     };
   };
+  home-manager.users.anisp = ../../users/anisp/home.nix;
+  programs.nh.flake = "${config.users.users.anisp.home}/nixos";
   environment = {
     systemPackages = with pkgs;
       [

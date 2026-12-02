@@ -15,7 +15,7 @@
         KbdInteractiveAuthentication = false;
         PermitRootLogin = "no";
         AllowUsers = ["euphie"];
-        Banner = "hello cutie\n";
+        Banner = "/etc/ssh/banner";
       };
     };
 
@@ -34,4 +34,5 @@
       defaultNetwork.settings = {dns_enabled = true;};
     };
   };
+  environment.etc."ssh/banner".text = "hello cutie\n";
 }

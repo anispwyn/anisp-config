@@ -54,7 +54,7 @@
   };
   xdg = {
     portal = {
-      enable = true;
+      enable = config.my.desktop.enable;
     };
   };
 
