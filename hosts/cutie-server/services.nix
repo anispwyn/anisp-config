@@ -2,8 +2,8 @@
   services = {
     resolved = {
       settings.Resolve = {
-        DNS = "127.0.0.1";
-        Domains = "~.";
+        DNS = ["1.0.0.1" "1.1.1.1" "8.8.4.4"];
+        Domains = ["~."];
       };
     };
     openssh = {
