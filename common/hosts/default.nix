@@ -7,7 +7,7 @@
   boot = {
     loader = {
       systemd-boot.enable =
-        if config.boot.lanzaboote.enable
+        if config.boot.lanzaboote.enable or false
         then false
         else true;
       efi.canTouchEfiVariables = true;

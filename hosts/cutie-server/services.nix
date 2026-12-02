@@ -27,7 +27,7 @@
   };
   virtualisation = {
     podman = {
-      enable = true;
+      enable = false;
       autoPrune.enable = true;
       dockerSocket.enable = true;
       dockerCompat = true;
