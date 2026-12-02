@@ -14,6 +14,9 @@
     luaLoader.enable = true;
     extraPackages = [pkgs.alejandra];
 
+    wrapRc = true;
+    impureRtp = false;
+
     globals = {
       maplocalleader = ",";
       mapleader = " ";

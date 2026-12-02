@@ -29,6 +29,9 @@
         behavior = "keep";
         backend = "gpg";
       };
+      revsets = {
+        git-sign-on-push = "~signed() & mine()";
+      };
     };
   };
 }
