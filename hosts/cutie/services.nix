@@ -45,6 +45,16 @@
   ];
 
   services = {
+    pipewire = {
+      enable = true;
+      wireplumber = {
+        enable = true;
+      };
+      alsa.enable = true;
+      pulse.enable = true;
+      jack.enable = lib.mkIf config.musnix.enable true;
+    };
+    power-profiles-daemon.enable = true;
     flatpak.enable = true;
     playerctld.enable = true;
     sunshine = {

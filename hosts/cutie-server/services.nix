@@ -1,0 +1,37 @@
+{pkgs, ...}: {
+  services = {
+    resolved = {
+      settings.Resolve = {
+        DNS = "127.0.0.1";
+        Domains = "~.";
+      };
+    };
+    openssh = {
+      enable = true;
+      ports = [22];
+      settings = {
+        UseDns = true;
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+        PermitRootLogin = "no";
+        AllowUsers = ["euphie"];
+        Banner = "hello cutie\n";
+      };
+    };
+
+    tailscale = {
+      openFirewall = true;
+      enable = true;
+      extraSetFlags = ["--ssh"];
+    };
+  };
+  virtualisation = {
+    podman = {
+      enable = true;
+      autoPrune.enable = true;
+      dockerSocket.enable = true;
+      dockerCompat = true;
+      defaultNetwork.settings = {dns_enabled = true;};
+    };
+  };
+}

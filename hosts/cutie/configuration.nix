@@ -21,7 +21,22 @@
     kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
   };
 
-  networking.hostName = "cutie";
+  networking = {
+    hostName = "cutie";
+    # kdeconnect
+    firewall.allowedTCPPortRanges = [
+      {
+        from = 1714;
+        to = 1764;
+      }
+    ];
+    allowedUDPPortRanges = [
+      {
+        from = 1714;
+        to = 1764;
+      }
+    ];
+  };
 
   time.timeZone = "Asia/Bangkok";
 
@@ -31,6 +46,9 @@
     };
   };
   hardware = {
+    keyboard = {
+      qmk.enable = true;
+    };
     graphics = {
       enable = true;
       enable32Bit = true;
@@ -65,18 +83,28 @@
     };
   };
   environment = {
-    # etc."systemd/resolved.conf.d/nextdns.conf".source = config.sops.templates."resolved-nextdns".path;
-    systemPackages = with pkgs; [
-      omen-fan
-      (steam.override {
-        extraLibraries = p:
-          with p; [
-            xdg-utils
-            libxscrnsaver
-            libXxf86vm
-            nspr
-          ];
-      }).run-free
+    systemPackages = with pkgs;
+      [
+        omen-fan
+        git
+        (steam.override {
+          extraLibraries = p:
+            with p; [
+              xdg-utils
+              libxscrnsaver
+              libXxf86vm
+              nspr
+            ];
+        }).run-free
+      ]
+      ++ lib.optionals config.virtualisation.libvirtd.enable [pkgs.dnsmasq];
+
+    sessionVariables.NIXOS_OZONE_WL = 1;
+    pathsToLink = [
+      "/share/applications"
+      "/share/xdg-desktop-portal"
+      "/share/color-schemes"
+      "/share/plasma"
     ];
     etc."omen-fan/config.toml" = {
       text = ''
@@ -90,6 +118,21 @@
         BYPASS_DEVICE_CHECK = 1
       '';
     };
+  };
+
+  fonts = {
+    enableDefaultPackages = true;
+    fontconfig = {
+      enable = true;
+      defaultFonts.sansSerif = ["Noto Sans Thai"];
+    };
+    packages = with pkgs; [
+      noto-fonts
+      google-fonts
+      noto-fonts-cjk-sans
+      noto-fonts-color-emoji
+      googlesans-code-nerd
+    ];
   };
 
   programs = {

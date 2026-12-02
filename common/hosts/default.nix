@@ -41,12 +41,6 @@
     };
   };
 
-  hardware = {
-    keyboard = {
-      qmk.enable = true;
-    };
-  };
-
   services = {
     nohang = {
       enable = true;
@@ -56,19 +50,8 @@
       enable = true;
     };
     accounts-daemon.enable = true;
-    power-profiles-daemon.enable = lib.mkDefault true;
     fwupd.enable = true;
-    pipewire = {
-      enable = true;
-      wireplumber = {
-        enable = true;
-      };
-      alsa.enable = true;
-      pulse.enable = true;
-      jack.enable = lib.mkIf config.musnix.enable true;
-    };
   };
-
   xdg = {
     portal = {
       enable = true;
@@ -76,7 +59,6 @@
   };
 
   programs = {
-    openvpn3.enable = false;
     fish.enable = true;
     gnupg.agent = {
       enable = true;
@@ -93,19 +75,6 @@
     firewall = {
       enable = true;
       trustedInterfaces = lib.optionals config.services.tailscale.enable ["tailscale0"] ++ lib.optionals config.virtualisation.libvirtd.enable ["virbr0"];
-      # kdeconnect both udp and tcp
-      allowedTCPPortRanges = [
-        {
-          from = 1714;
-          to = 1764;
-        }
-      ];
-      allowedUDPPortRanges = [
-        {
-          from = 1714;
-          to = 1764;
-        }
-      ];
     };
   };
   systemd = {
@@ -118,36 +87,10 @@
   };
   boot.initrd.systemd.network.wait-online.enable = false;
 
-  fonts = {
-    enableDefaultPackages = true;
-    fontconfig = {
-      enable = true;
-      defaultFonts.sansSerif = ["Noto Sans Thai"];
-    };
-    packages = with pkgs; [
-      noto-fonts
-      google-fonts
-      noto-fonts-cjk-sans
-      noto-fonts-color-emoji
-      googlesans-code-nerd
-    ];
-  };
-
   environment = {
-    sessionVariables.NIXOS_OZONE_WL = 1;
-    pathsToLink = [
-      "/share/applications"
-      "/share/xdg-desktop-portal"
-      "/share/color-schemes"
-      "/share/plasma"
-    ];
     variables = {
       EDITOR = "nvim";
       VISUAL = "nvim";
     };
-    systemPackages = with pkgs; ([
-        git
-      ]
-      ++ lib.optionals config.virtualisation.libvirtd.enable [pkgs.dnsmasq]);
   };
 }
