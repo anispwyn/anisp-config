@@ -1,9 +1,13 @@
 keys:
   - &anisp_cutie age183wu4fhfkl7z8k37v5enfcpca24wwtw6m7c4kzgeks9tecgqesuqasuc9x
-  - &anisp_root age1c2f5mtxdvgq5ez3rrntj9lr9j60equwzdzq2xswxcr7kvl5xcgcsl96t3f
+  - &root_cutie age1c2f5mtxdvgq5ez3rrntj9lr9j60equwzdzq2xswxcr7kvl5xcgcsl96t3f
+  - &euphie_cutie_server age1l4wlg4z3luqn2pzsmhkl2ah5wlh2nn5d72xhzultaks4mlp7kvrqryxr9d
+  - &root_cutie_server age1tpcjjc2cp8t6zg696anc0eqdncdrt652rr8y04gzedg3kpmtmp2s3c4t5v
 creation_rules:
   - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
     key_groups:
       - age:
           - *anisp_cutie
-          - *anisp_root
+          - *root_cutie
+          - *euphie_cutie_server
+          - *root_cutie_server
