@@ -1,6 +1,0 @@
-{
-  imports = [
-    ./nixosModules
-    ./hosts
-  ];
-}

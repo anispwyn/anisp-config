@@ -30,10 +30,6 @@
       url = "github:4evy/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    flakelight = {
-      url = "github:nix-community/flakelight";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nix-flatpak = {
       url = "github:gmodena/nix-flatpak";
     };
@@ -88,6 +84,9 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    import-tree = {
+      url = "github:denful/import-tree";
+    };
     dux-plugin-registry = {
       url = "github:duxlabs-dev/dux-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -108,24 +107,74 @@
       url = "github:nix-community/lanzaboote/v1.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    sonora = {
+      url = "github:sonorahq/sonora";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
-  outputs = {flakelight, ...} @ inputs:
-    flakelight ./. {
-      systems = ["x86_64-linux"];
-      nixDirAliases.nixosConfigurations = ["nixos"];
-      nixpkgs = {
-        config = {
-          cudaSupport = true;
-          allowUnfree = true;
-          permittedInsecurePackages = [
-            "rider-2026.2.4"
-            "rider-with-plugins-2026.2.4"
-          ];
-        };
+  outputs = inputs @ {self, ...}: let
+    system = "x86_64-linux";
+    overlays = import ./overlay.nix {inherit inputs;};
+    pkgs = import inputs.nixpkgs {
+      inherit system overlays;
+      config = {
+        allowUnfree = true;
       };
-      withOverlays = with inputs; [
-        niri.overlays.niri
-        firefox-addons.overlays.default
+    };
+    mkNixos = import ./lib/mk-nixos.nix {inherit inputs overlays system;};
+    mkTemplates = import ./lib/mk-templates.nix inputs.nixpkgs.lib;
+    cutie = mkNixos {
+      name = "cutie";
+      cudaSupport = true;
+      permittedInsecurePackages = [
+        "rider-2026.2.4"
+        "rider-with-plugins-2026.2.4"
       ];
     };
+  in {
+    nixosConfigurations = {
+      inherit cutie;
+      cutie-server = mkNixos {name = "cutie-server";};
+    };
+
+    packages.${system} = {
+      inherit
+        (pkgs)
+        apollo
+        googlesans-code-nerd
+        niri-sidebar
+        omen-fan
+        osu-lazer-bin
+        qtbridge-csharp
+        tosu
+        ;
+    };
+
+    formatter.${system} =
+      (inputs.treefmt-nix.lib.evalModule pkgs {
+        projectRootFile = "flake.nix";
+        programs.alejandra.enable = true;
+        settings.formatter.oxfmt = {
+          command = pkgs.lib.getExe pkgs.oxfmt;
+          options = ["--write"];
+          includes = ["*.yml" "*.yaml"];
+        };
+      })
+      .config
+      .build
+      .wrapper;
+
+    templates = mkTemplates [
+      "go"
+      "python"
+      "rust"
+      "typescript"
+      "zig"
+    ];
+
+    apps.${system}.neovim = {
+      type = "app";
+      program = inputs.nixpkgs.lib.getExe cutie.config.home-manager.users.anisp.programs.nixvim.build.package;
+    };
+  };
 }

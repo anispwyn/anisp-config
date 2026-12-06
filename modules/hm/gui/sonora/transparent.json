@@ -1,0 +1,15 @@
+{
+  "name": "transparent",
+  "author": "anispwyn",
+  "version": 1,
+  "theme": {
+    "background": "#00000000",
+    "sidebar": "#00000000",
+    "sidebar_accent": "#00000000",
+    "sidebar_border": "#00000000",
+    "title_bar_border": "#00000000",
+    "table_head": "#00000000",
+    "table_row_border": "#00000000",
+    "border": "#00000000"
+  }
+}
